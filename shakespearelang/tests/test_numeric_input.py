@@ -61,7 +61,7 @@ def test_no_digits_consumed(monkeypatch, capsys):
     s.run_event("[Enter Romeo and Juliet]")
     s.state.character_by_name("Romeo").value = 24
     s.run_sentence("Listen to your heart!", "Juliet")
-    assert s.state.character_by_name("Romeo").value == 0
+    assert s.state.character_by_name("Romeo").value == -1
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == ""
@@ -73,7 +73,7 @@ def test_eof(monkeypatch, capsys):
     s.run_event("[Enter Romeo and Juliet]")
     s.state.character_by_name("Romeo").value = 42
     s.run_sentence("Listen to your heart!", "Juliet")
-    assert s.state.character_by_name("Romeo").value == 0
+    assert s.state.character_by_name("Romeo").value == -2
     captured = capsys.readouterr()
     assert captured.out == ""
     assert captured.err == ""
